@@ -1,0 +1,253 @@
+/* Import a clean Google Font (same as old version) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* Apply font to everything */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4ff;
+    margin: 0;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Main heading style */
+.main-heading {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    color: #2c2c54;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+/* White card wrapper around the whole app */
+.app-card {
+    background-color: #ffffff;
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Input row layout */
+.grid-element {
+    display: grid;
+    grid-template-columns: 1fr 160px 110px;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+/* Style for text input */
+.todo-input {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    padding: 12px 16px;
+    border: 1.5px solid #d0d0e0;
+    border-radius: 10px;
+    outline: none;
+    color: #333;
+    background-color: #fafafa;
+}
+
+/* Style for date input */
+.todo-date {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    padding: 12px 10px;
+    border: 1.5px solid #d0d0e0;
+    border-radius: 10px;
+    outline: none;
+    color: #333;
+    background-color: #fafafa;
+}
+
+/* Input highlight when clicked */
+.todo-input:focus,
+.todo-date:focus {
+    border-color: #5c6bc0;
+    background-color: #ffffff;
+}
+
+/* Wrapper that positions our custom icon over the native date input */
+.date-field-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Hide the native calendar icon completely (mobile Chrome ignores
+   background-image overrides on the indicator, so we hide it instead
+   and draw our own icon on top). */
+.todo-date::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    -webkit-appearance: none;
+    position: absolute;
+    right: 0;
+    width: 34px;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Our custom calendar icon, drawn on top of the input */
+.date-field-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    pointer-events: none; /* clicks pass through to the native indicator underneath */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235c6bc0'%3E%3Cpath d='M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z'/%3E%3C/svg%3E") no-repeat center;
+    background-size: contain;
+}
+
+/* Leave room on the right so typed date text doesn't sit under the icon */
+.todo-date {
+    padding-right: 36px;
+}
+
+/* Add button */
+.btn-add {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #5c6bc0;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 0px;
+    cursor: pointer;
+}
+
+/* Add button hover effect */
+.btn-add:hover {
+    background-color: #3f51b5;
+}
+
+/* Each todo item row */
+.todo-row {
+    display: grid;
+    grid-template-columns: 1fr 150px 90px;
+    align-items: center;
+    gap: 12px;
+    background-color: #f7f8ff;
+    border: 1.5px solid #e0e4f5;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+/* Todo text inside row */
+.todo-text {
+    font-size: 14px;
+    color: #2c2c54;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+/* Date label inside row */
+.todo-date-label {
+    font-size: 13px;
+    color: #7878a0;
+    text-align: center;
+}
+
+/* Delete button */
+.btn-delete {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    background-color: #fff0f0;
+    color: #e53935;
+    border: 1.5px solid #f5c0c0;
+    border-radius: 8px;
+    padding: 8px 0px;
+    cursor: pointer;
+}
+
+/* Delete button hover effect */
+.btn-delete:hover {
+    background-color: #e53935;
+    color: #ffffff;
+}
+
+/* Empty message when no tasks */
+.empty-state {
+    text-align: center;
+    font-size: 14px;
+    color: #aaa;
+    padding: 30px 0;
+}
+
+/* ===========================
+   Responsive breakpoints
+=========================== */
+
+/* Tablets and small laptops */
+@media (max-width: 768px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    .app-card {
+        padding: 28px;
+    }
+
+    .main-heading {
+        font-size: 26px;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .app-card {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .main-heading {
+        font-size: 22px;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    /* Stack the add-todo row into a single column */
+    .grid-element {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* Stack each todo row: text on top, date + delete on their own line */
+    .todo-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    .todo-date-label {
+        text-align: left;
+    }
+
+    .btn-add,
+    .btn-delete {
+        width: 100%;
+    }
+}
