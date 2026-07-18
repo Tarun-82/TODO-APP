@@ -42,18 +42,6 @@ src/
 │── main.jsx
 ```
 
----
-
-## 📸 Screenshot
-
-> Add your project screenshot here.
-
-```
-![Todo App](./screenshot.png)
-```
-
----
-
 ## ⚙️ Installation
 
 Clone the repository
@@ -123,8 +111,8 @@ npm run dev
 
 **Tarun Kumar**
 
-- GitHub: https://github.com/your-github-username
-- LinkedIn: https://linkedin.com/in/your-linkedin
+- GitHub: github.com/Tarun-82
+- LinkedIn: https://www.linkedin.com/in/tarun-kumar2604/
 
 ---
 
